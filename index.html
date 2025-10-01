@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Profile Card</title>
+<style>
+  body {
+    margin:0;
+    min-height:100vh;
+    background:#0f1113;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:Arial, sans-serif;
+    color:#fff;
+  }
+
+  /* Khung ngoài */
+  .frame {
+    position: relative;
+    border-radius: 190px;
+    padding: 70px;
+    background:#15171a;
+    max-width:400px;
+    text-align:center;
+    z-index:1;
+  }
+
+  /* Viền đổi màu */
+  .frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 22px;
+    padding: 4px; /* độ dày viền */
+    background: linear-gradient(270deg, #ff0080, #7928ca, #2af598, #f9c74f, #ff0080);
+    background-size: 600% 600%;
+    animation: gradientBorder 8s ease infinite;
+
+    /* chỉ giữ lại phần viền, không che nội dung */
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+    mask-composite:exclude;
+    z-index:-1;
+  }
+
+  @keyframes gradientBorder {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .avatar {
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    overflow:hidden;
+    margin:0 auto 15px;
+    border:3px solid #fff;
+  }
+  .avatar img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+
+  h1 { margin:10px 0; font-size:24px; }
+  p  { color:#aaa; font-size:14px; margin-bottom:20px; }
+
+  .btn {
+    display:block;
+    background:#222;
+    margin:65px 68;
+    padding:20px;
+    border-radius:10px;
+    color:#fff;
+    text-decoration:none;
+    transition:0.2s;
+  }
+  .btn:hover { background:#333; }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <div class="avatar">
+      <img 
+      src="https://share.google/images/OttyPeQCjJOvG1sT4 "
+       alt="Avatar">
+    </div>
+    <h1>Loc Quoc Trong</h1>
+    <a clabtncolorcolor="#"> Quoc Trong♥️</a>
+    <a class="btn" href="#"> 💳STK </a>
+    <a class="btn" href="#">📌 Zalo</a>
+    <a class="btn" href="#">📌 Facebook</a>
+  </div>
+</body>
+</html>
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rain Effect</title>
+<style>
+  body {
+    margin:0;
+    height:100vh;
+    background:#0f1113;
+    overflow:hidden;
+  }
+
+  .rain {
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:10;
+  }
+
+  .drop {
+    position:absolute;
+    width:2px;
+    height:20px;
+    background:rgba(255,255,255,0.5);
+    border-radius:2px;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100vh); }
+  }
+</style>
+</head>
+<body>
+  <div class="rain"></div>
+
+<script>
+  const rain = document.querySelector('.rain');
+  const dropCount = 80; // số lượng hạt mưa
+
+  for (let i = 0; i < dropCount; i++) {
+    const drop = document.createElement('div');
+    drop.classList.add('drop');
+    drop.style.left = Math.random() * 100 + "vw"; // vị trí ngang ngẫu nhiên
+    drop.style.animationDuration = 0.5 + Math.random() * 1.5 + "s"; // tốc độ rơi khác nhau
+    drop.style.height = 10 + Math.random() * 10 + "px"; // độ dài giọt
+    drop.style.animationDelay = Math.random() * 5 + "s"; 
+    rain.appendChild(drop);
+  }
+</script>
+</body>
+</html>
